@@ -1,4 +1,4 @@
-# 🔒 AskLocal
+# AskLocal
 
 **A fully local, privacy-preserving RAG chatbot. Ask questions about your own documents without a single byte leaving your machine.**
 
