@@ -11,6 +11,8 @@
 
 ![AskLocal screenshot](assets/screenshot.png)
 
+**[▶ Watch the demo video](https://ahmedwalidbarakat.github.io/Portfolio-Ahmed/asklocal-demo.mp4)**: asking about OPG's 2024 annual report, the cited sources behind the answer, and an "I don't know" for an off-topic question.
+
 ## Why local?
 
 Organizations that handle sensitive or confidential documents, such as healthcare records, financial filings, legal contracts, or internal engineering and safety procedures, often can't send that data to public cloud AI APIs due to privacy, compliance, or security requirements. AskLocal proves that a genuinely useful document Q&A assistant doesn't need the cloud: ingestion, embedding, retrieval, and generation all run on-device, with zero external API calls.
