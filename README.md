@@ -77,6 +77,17 @@ Organizations that handle sensitive or confidential documents, such as healthcar
 
 Swap in any set of PDFs, such as internal wikis, policy manuals, technical documentation, or research papers, then re-run `ingest.py`, and the chatbot answers questions grounded in that new content, still without any data leaving the machine.
 
+## Known limitations and next steps
+
+Retrieval and citations are reliable: answers point to the right file and page, and questions outside the documents get an "I don't know" instead of a guess. The weak point is the chat model. llama3.2 is a 3B model, small enough to run on a laptop but not always careful with long technical passages. In testing on OPG reports, it once described the Darlington New Nuclear Project as a refurbishment of the existing station, when the documents describe it as Canada's first grid-scale small modular reactor. The reports discuss both projects together (35 of the 86 chunks that mention the new project also mention the Darlington Refurbishment), so the retrieved context most likely mixed the two and the small model blended them. That is the trade-off for keeping everything on-device.
+
+Planned improvements:
+
+1. **A larger local model** such as Llama 3.1 8B or Qwen 2.5 7B, for more careful reading of the retrieved passages.
+2. **A reranker** to put the most relevant chunks first, so related-but-different passages don't crowd out the right one.
+3. **A stricter prompt** that asks the model to quote the sentence each answer relies on.
+4. **An evaluation set** of 15 to 20 questions with known answers, to measure accuracy before and after each change.
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
